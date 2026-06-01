@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(mkdir \"c:\\\\Users\\\\Admin\\\\Desktop\\\\PATRICK\\\\PWG\\\\Investor-Prep Dashboard\\\\betti-dashboards\\\\public\\\\images\")",
+      "Bash(Copy-Item \"c:\\\\Users\\\\Admin\\\\Desktop\\\\PATRICK\\\\PWG\\\\Investor-Prep Dashboard\\\\*.png\" \"c:\\\\Users\\\\Admin\\\\Desktop\\\\PATRICK\\\\PWG\\\\Investor-Prep Dashboard\\\\betti-dashboards\\\\public\\\\images\\\\\" 2>&1)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5174/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173/)",
+      "Bash(Get-Process -Name node -ErrorAction SilentlyContinue)",
+      "Bash(Stop-Process -Force)",
+      "PowerShell(Get-Process -Name node -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Force)",
+      "Bash(npx vite *)",
+      "Bash(node -e ' *)",
+      "Bash(copy \"c:\\\\Users\\\\Admin\\\\Desktop\\\\PATRICK\\\\PWG\\\\Investor-Prep Dashboard\\\\betti-logo.png\" \"c:\\\\Users\\\\Admin\\\\Desktop\\\\PATRICK\\\\PWG\\\\Investor-Prep Dashboard\\\\public\\\\images\\\\betti-logo.png\")",
+      "PowerShell(Copy-Item \"c:\\\\Users\\\\Admin\\\\Desktop\\\\PATRICK\\\\PWG\\\\Investor-Prep Dashboard\\\\betti-logo.png\" \"c:\\\\Users\\\\Admin\\\\Desktop\\\\PATRICK\\\\PWG\\\\Investor-Prep Dashboard\\\\public\\\\images\\\\betti-logo.png\")",
+      "PowerShell(\\(Get-Content \"c:\\\\Users\\\\Admin\\\\Desktop\\\\PATRICK\\\\PWG\\\\Investor-Prep Dashboard\\\\src\\\\pages\\\\EICDashboard.jsx\" | Measure-Object -Line\\).Lines)",
+      "Bash(npx --yes tsc --noEmit --jsx react)",
+      "Bash(node --eval ' *)"
+    ]
+  }
+}
