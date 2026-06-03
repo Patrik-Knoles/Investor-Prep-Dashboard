@@ -131,13 +131,32 @@ export default function Home() {
       color: '#e2e8f0',
       display: 'flex',
       flexDirection: 'column',
+      position: 'relative',
     }}>
+
+      {/* ── Watermark ── */}
+      <div style={{
+        position: 'fixed',
+        inset: 0,
+        pointerEvents: 'none',
+        userSelect: 'none',
+        zIndex: 0,
+        backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="220">` +
+          `<text x="270" y="110" text-anchor="middle" dominant-baseline="middle"` +
+          ` transform="rotate(-35 270 110)" font-size="12" font-weight="600"` +
+          ` fill="white" fill-opacity="0.075" font-family="system-ui,Arial,sans-serif"` +
+          ` letter-spacing="2">Property of Providence Wave Group&#x2122; &#x2013; Confidential</text>` +
+          `</svg>`
+        )}")`,
+        backgroundRepeat: 'repeat',
+        backgroundSize: '540px 220px',
+      }} />
 
       {/* ── Header ── */}
       <header style={{
         borderBottom: '1px solid #1a2d4a',
-        background: 'rgba(6,13,26,0.95)',
-        backdropFilter: 'blur(12px)',
+        background: '#060d1a',
         padding: `0 ${px}`,
         display: 'flex',
         alignItems: 'center',
@@ -177,7 +196,7 @@ export default function Home() {
       </header>
 
       {/* ── Hero ── */}
-      <div style={{ textAlign: 'center', padding: `${isMobile ? '36px' : '64px'} ${px} ${isMobile ? '24px' : '32px'}` }}>
+      <div style={{ textAlign: 'center', padding: `${isMobile ? '36px' : '64px'} ${px} ${isMobile ? '24px' : '32px'}`, position: 'relative', zIndex: 1 }}>
         {!isMobile && (
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: '8px',
@@ -206,7 +225,7 @@ export default function Home() {
       </div>
 
       {/* ── Disclaimer Banner ── */}
-      <div style={{ maxWidth: '1300px', width: '100%', margin: '0 auto', padding: `0 ${px}` }}>
+      <div style={{ maxWidth: '1300px', width: '100%', margin: '0 auto', padding: `0 ${px}`, position: 'relative', zIndex: 1 }}>
         <div style={{
           display: 'flex', alignItems: 'flex-start', gap: isMobile ? '12px' : '16px',
           background: 'rgba(15,111,255,0.07)',
@@ -259,6 +278,8 @@ export default function Home() {
         maxWidth: '1300px',
         margin: '0 auto',
         width: '100%',
+        position: 'relative',
+        zIndex: 1,
       }}>
         {dashboards.map((d, i) => (
           <DashboardCard key={d.id} dashboard={d} index={i} isMobile={isMobile} isTablet={isTablet} onClick={() => navigate(d.path)} />
@@ -270,7 +291,9 @@ export default function Home() {
         marginTop: 'auto', borderTop: '1px solid #1a2d4a',
         padding: `${isMobile ? '14px' : '20px'} ${px} ${isMobile ? '10px' : '16px'}`,
         display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px',
-        background: 'rgba(6,13,26,0.8)',
+        background: '#060d1a',
+        position: 'relative',
+        zIndex: 1,
       }}>
         <div style={{
           display: 'flex',
