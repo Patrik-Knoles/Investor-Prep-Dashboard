@@ -1,6 +1,16 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import BlockedModal from '../components/BlockedModal'
+
+function useWindowWidth() {
+  const [w, setW] = useState(typeof window !== 'undefined' ? window.innerWidth : 1280)
+  useEffect(() => {
+    const h = () => setW(window.innerWidth)
+    window.addEventListener('resize', h)
+    return () => window.removeEventListener('resize', h)
+  }, [])
+  return w
+}
 
 const C = {
   bg:'#eef2f7', panel:'#ffffff', sidebar:'#0c1929', border:'#e2e8f0',
@@ -171,6 +181,9 @@ export default function PortfolioDashboard() {
   const [collapsed, setCollapsed] = useState(true)
   const collapseTimer = useRef(null)
   const [showModal, setShowModal] = useState(false)
+  const w = useWindowWidth()
+  const isMobile = w < 768
+  const isTablet = w >= 768 && w < 1024
   return (
     <div onClick={e => {
       const hit = e.nativeEvent.composedPath().some(el => {
@@ -179,13 +192,23 @@ export default function PortfolioDashboard() {
         return tag === 'button' || tag === 'a' || el.style?.cursor === 'pointer'
       })
       if (hit) setShowModal(true)
-    }} style={{height:'100vh',display:'flex',overflow:'hidden',fontFamily:'Inter,system-ui,sans-serif',fontSize:'13px',color:C.text,background:C.bg}}>
+    }} style={{
+      height: isMobile ? 'auto' : '100vh',
+      minHeight: '100vh',
+      display: 'flex',
+      flexDirection: isMobile ? 'column' : 'row',
+      overflow: isMobile ? 'auto' : 'hidden',
+      fontFamily: 'Inter,system-ui,sans-serif',
+      fontSize: isMobile ? '12px' : '13px',
+      color: C.text,
+      background: C.bg,
+    }}>
 
       {/* ─── SIDEBAR ─── */}
       <aside
         onMouseEnter={() => { if (collapseTimer.current) clearTimeout(collapseTimer.current) }}
         onMouseLeave={() => { collapseTimer.current = setTimeout(() => setCollapsed(true), 1000) }}
-        style={{width:collapsed?'54px':'190px',flexShrink:0,background:C.sidebar,display:'flex',flexDirection:'column',overflow:'hidden',transition:'width 0.25s ease'}}>
+        style={{width:isMobile?0:collapsed?'54px':'190px',flexShrink:0,background:C.sidebar,display:isMobile?'none':'flex',flexDirection:'column',overflow:'hidden',transition:'width 0.25s ease'}}>
 
         {/* Logo */}
         <div style={{padding:'12px 10px',borderBottom:'1px solid rgba(255,255,255,0.07)',display:'flex',alignItems:'center',justifyContent:collapsed?'center':'flex-start',gap:'9px'}}>
@@ -266,15 +289,15 @@ export default function PortfolioDashboard() {
       </aside>
 
       {/* ─── MAIN ─── */}
-      <div style={{flex:1,display:'flex',flexDirection:'column',overflow:'hidden'}}>
+      <div style={{flex:1,display:'flex',flexDirection:'column',overflow:isMobile?'auto':'hidden',minWidth:0}}>
 
         {/* Top bar */}
-        <div style={{background:C.panel,borderBottom:`1px solid ${C.border}`,padding:'9px 16px',display:'flex',alignItems:'flex-start',justifyContent:'space-between',flexShrink:0}}>
-          <div>
-            <div style={{fontSize:'17px',fontWeight:800,color:C.text,letterSpacing:'0.02em'}}>BETTI™ PORTFOLIO INTELLIGENCE DASHBOARD</div>
-            <div style={{fontSize:'9.5px',color:C.muted,marginTop:'2px'}}>Human-Centric Intelligence Infrastructure &nbsp;•&nbsp; Non-Diagnostic &nbsp;•&nbsp; Privacy-First &nbsp;•&nbsp; Adaptive Living &nbsp;•&nbsp; Positive Recommendations</div>
+        <div style={{background:C.panel,borderBottom:`1px solid ${C.border}`,padding:isMobile?'8px 12px':'9px 16px',display:'flex',alignItems:'flex-start',justifyContent:'space-between',flexShrink:0,gap:'8px',flexWrap:isMobile?'wrap':'nowrap'}}>
+          <div style={{minWidth:0}}>
+            <div style={{fontSize:isMobile?'13px':'17px',fontWeight:800,color:C.text,letterSpacing:'0.02em',whiteSpace:isMobile?'normal':'nowrap'}}>BETTI™ PORTFOLIO INTELLIGENCE DASHBOARD</div>
+            {!isMobile && <div style={{fontSize:'9.5px',color:C.muted,marginTop:'2px'}}>Human-Centric Intelligence Infrastructure &nbsp;•&nbsp; Non-Diagnostic &nbsp;•&nbsp; Privacy-First &nbsp;•&nbsp; Adaptive Living &nbsp;•&nbsp; Positive Recommendations</div>}
           </div>
-          <div style={{display:'flex',alignItems:'center',gap:'7px',flexShrink:0,marginLeft:'16px',marginTop:'2px'}}>
+          {!isMobile && <div style={{display:'flex',alignItems:'center',gap:'7px',flexShrink:0,marginLeft:'16px',marginTop:'2px'}}>
             <div style={{border:`1px solid ${C.border}`,borderRadius:'6px',padding:'5px 9px',fontSize:'11px',color:C.text,cursor:'pointer',display:'flex',alignItems:'center',gap:'5px'}}>
               Providence Wave Group Portfolio <span style={{color:C.muted}}>▾</span>
             </div>
@@ -282,14 +305,14 @@ export default function PortfolioDashboard() {
               📅 Mar 1 – Mar 13, 2026
             </div>
             <button style={{background:C.blue,color:'#fff',border:'none',borderRadius:'6px',padding:'6px 11px',fontSize:'11px',fontWeight:600,cursor:'pointer'}}>↓ Export Report</button>
-          </div>
+          </div>}
         </div>
 
         {/* Scrollable body */}
-        <div style={{flex:1,overflow:'auto',padding:'10px 14px',display:'flex',flexDirection:'column',gap:'10px'}}>
+        <div style={{flex:1,overflow:'auto',padding:isMobile?'8px':isTablet?'8px 10px':'10px 14px',display:'flex',flexDirection:'column',gap:'10px'}}>
 
           {/* ── KPI STRIP ── */}
-          <div style={{background:C.panel,border:`1px solid ${C.border}`,borderRadius:'10px',display:'flex',overflow:'hidden',flexShrink:0}}>
+          <div style={{background:C.panel,border:`1px solid ${C.border}`,borderRadius:'10px',display:'flex',flexWrap:isMobile?'wrap':'nowrap',overflow:'hidden',flexShrink:0}}>
 
             {/* 1 · HSI */}
             <div style={{flex:1,padding:'12px 14px',borderRight:`1px solid ${C.border}`,display:'flex',flexDirection:'column',gap:'8px'}}>
@@ -417,7 +440,7 @@ export default function PortfolioDashboard() {
           </div>
 
           {/* ── SECTION: left (Pillars + Funding) | right (IU + Impact Certified) ── */}
-          <div style={{display:'grid',gridTemplateColumns:'1fr 445px',gap:'10px',alignItems:'start'}}>
+          <div style={{display:'grid',gridTemplateColumns:isMobile||isTablet?'1fr':'1fr 445px',gap:'10px',alignItems:'start'}}>
 
           {/* LEFT column */}
           <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
@@ -608,7 +631,7 @@ export default function PortfolioDashboard() {
           </div>{/* end 2-col section */}
 
           {/* ── ROW 3 ── */}
-          <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:'10px',alignItems:'stretch'}}>
+          <div style={{display:'grid',gridTemplateColumns:isMobile?'1fr':isTablet?'repeat(2,1fr)':'repeat(4,1fr)',gap:'10px',alignItems:'stretch'}}>
 
             {/* Property Performance by Type */}
             <div style={{background:C.panel,border:`1px solid ${C.border}`,borderRadius:'10px',overflow:'hidden'}}>
@@ -727,7 +750,8 @@ export default function PortfolioDashboard() {
         </div>{/* end scrollable body */}
 
         {/* ── FOOTER ── */}
-        <div style={{background:'#0c1929',padding:'10px 20px',display:'flex',alignItems:'center',justifyContent:'space-between',gap:'16px',flexShrink:0}}>
+        <div style={{background:'#0c1929',padding:'8px 20px 6px',display:'flex',flexDirection:'column',alignItems:'center',gap:'6px',flexShrink:0}}>
+          <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'16px',width:'100%'}}>
           <div style={{display:'flex',gap:'20px',alignItems:'center'}}>
             {[
               {label:'Be Safe.', icon:<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3V11c0 5.5-8 10-8 10S4 16.5 4 11V5L12 2z" stroke="rgba(255,255,255,0.75)" strokeWidth="1.6" fill="none" strokeLinejoin="round"/><polyline points="9,12 11,14 15,10" stroke="rgba(255,255,255,0.75)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>},
@@ -754,6 +778,10 @@ export default function PortfolioDashboard() {
                 <div style={{fontSize:'7px',color:'rgba(255,255,255,0.5)',letterSpacing:'0.12em',textTransform:'uppercase',marginTop:'1px'}}>Home Intelligence</div>
               </div>
             </div>
+          </div>
+          </div>{/* end inner row */}
+          <div style={{fontSize:'9px',color:'rgba(255,255,255,0.7)',letterSpacing:'0.04em'}}>
+            Property of Providence Wave Group™ – Confidential
           </div>
         </div>
 

@@ -536,6 +536,10 @@ export default function InstitutionalDashboard() {
   const collapseTimer = useRef(null)
   const mapRef = useRef(null)
   const [showModal, setShowModal] = useState(false)
+  const { w } = useWindowSize()
+  const isMobile  = w < 768
+  const isTablet  = w >= 768 && w < 1024
+  const px = isMobile ? '10px' : '10px'
 
   /* live ET clock */
   const [clock, setClock] = useState({ date: '', time: '' })
@@ -571,8 +575,12 @@ export default function InstitutionalDashboard() {
       })
       if (hit) setShowModal(true)
     }} style={{
-      height: '100vh', background: C.bg, color: C.text,
-      display: 'flex', flexDirection: 'column', fontSize: '13px', overflow: 'hidden',
+      height: isMobile ? 'auto' : '100vh',
+      minHeight: '100vh',
+      background: C.bg, color: C.text,
+      display: 'flex', flexDirection: 'column',
+      fontSize: isMobile ? '11px' : '13px',
+      overflow: isMobile ? 'auto' : 'hidden',
     }}>
 
       {/* ════════════════ TOP HEADER ════════════════ */}
@@ -582,7 +590,7 @@ export default function InstitutionalDashboard() {
         display: 'flex',
         alignItems: 'stretch',
         flexShrink: 0,
-        height: '50px',
+        height: isMobile ? '48px' : '50px',
         overflow: 'hidden',
       }}>
 
@@ -602,7 +610,7 @@ export default function InstitutionalDashboard() {
               <span style={{ fontSize: '9px', color: C.muted, alignSelf: 'flex-start', marginTop: '3px' }}>™</span>
             </div>
             <div style={{ fontSize: '10px', color: C.muted, letterSpacing: '0.06em', whiteSpace: 'nowrap', marginTop: '4px' }}>
-              Institutional Intelligence Console
+              ILIP™ Portfolio Intelligence Console
             </div>
           </div>
         </div>
@@ -615,7 +623,7 @@ export default function InstitutionalDashboard() {
           minWidth: 0,
         }}>
           <div style={{ fontSize: '13px', fontWeight: 700, color: '#ffffff', letterSpacing: '0.01em', whiteSpace: 'nowrap' }}>
-            Institutional Intelligence Console
+            ILIP™ Portfolio Intelligence Console
           </div>
           <div style={{ fontSize: '9.5px', color: C.muted, marginTop: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             Human-Centric Infrastructure Intelligence for Safer, Healthier, More Stable Living Environments
@@ -623,7 +631,7 @@ export default function InstitutionalDashboard() {
         </div>
 
         {/* ── Date / Time ── */}
-        <div style={{
+        {!isMobile && <div style={{
           padding: '0 18px',
           display: 'flex', alignItems: 'center', gap: '8px',
           borderLeft: `1px solid ${C.border}`,
@@ -634,10 +642,10 @@ export default function InstitutionalDashboard() {
             <div style={{ fontSize: '11px', color: C.text, fontWeight: 600 }}>{clock.date}</div>
             <div style={{ fontSize: '10px', color: C.muted, fontVariantNumeric: 'tabular-nums', marginTop: '2px' }}>{clock.time}</div>
           </div>
-        </div>
+        </div>}
 
         {/* ── Portfolio Scope dropdown ── */}
-        <div style={{
+        {!isMobile && <div style={{
           padding: '0 18px',
           display: 'flex', alignItems: 'center',
           borderLeft: `1px solid ${C.border}`,
@@ -651,10 +659,10 @@ export default function InstitutionalDashboard() {
             </div>
             <div style={{ fontSize: '12px', color: C.blue, fontWeight: 600, marginTop: '3px' }}>All ILIP Deployments</div>
           </div>
-        </div>
+        </div>}
 
         {/* ── Help ── */}
-        <div style={{
+        {!isMobile && <div style={{
           padding: '0 16px',
           display: 'flex', alignItems: 'center', gap: '6px',
           borderLeft: `1px solid ${C.border}`,
@@ -662,22 +670,22 @@ export default function InstitutionalDashboard() {
         }}>
           <HelpIcon />
           <span style={{ fontSize: '12px', color: C.muted }}>Help</span>
-        </div>
+        </div>}
       </header>
 
       {/* ════════════════ BODY ════════════════ */}
-      <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
+      <div style={{ flex: 1, display: 'flex', overflow: isMobile ? 'auto' : 'hidden', flexDirection: isMobile ? 'column' : 'row' }}>
 
         {/* ════ SIDEBAR ════ */}
         <aside
           onMouseEnter={() => { if (collapseTimer.current) clearTimeout(collapseTimer.current) }}
           onMouseLeave={() => { collapseTimer.current = setTimeout(() => setCollapsed(true), 1000) }}
           style={{
-            width: collapsed ? '56px' : '200px',
+            width: isMobile ? 0 : collapsed ? '56px' : '200px',
             flexShrink: 0,
             background: C.panel2,
-            borderRight: `1px solid ${C.border}`,
-            display: 'flex',
+            borderRight: isMobile ? 'none' : `1px solid ${C.border}`,
+            display: isMobile ? 'none' : 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
             transition: 'width 0.25s ease',
@@ -788,8 +796,11 @@ export default function InstitutionalDashboard() {
 
         {/* ════ MAIN CONTENT ════ */}
         <main style={{
-          flex: 1, overflow: 'auto', padding: '6px 10px',
-          display: 'flex', flexDirection: 'column', gap: '5px',
+          flex: 1, overflow: 'auto',
+          padding: isMobile ? '8px' : '6px 10px',
+          display: 'flex', flexDirection: 'column',
+          gap: isMobile ? '8px' : '5px',
+          minWidth: 0,
         }}>
 
           {/* ── KPI metrics strip ── */}
@@ -843,7 +854,7 @@ export default function InstitutionalDashboard() {
           </div>
 
           {/* ── Three-column content grid ── */}
-          <div style={{ display: 'grid', gap: '8px', gridTemplateColumns: '60% 15% 1fr', alignItems: 'stretch' }}>
+          <div style={{ display: 'grid', gap: '8px', gridTemplateColumns: isMobile ? '1fr' : isTablet ? '1fr 1fr' : '60% 15% 1fr', alignItems: 'stretch' }}>
 
           {/* ════ LEFT COLUMN ════ */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -1574,14 +1585,19 @@ export default function InstitutionalDashboard() {
       {/* ════════════════ FOOTER ════════════════ */}
       <div style={{
         background: C.panel2, borderTop: `1px solid ${C.border}`,
-        padding: '5px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        flexShrink: 0,
+        padding: '5px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center',
+        gap: '3px', flexShrink: 0,
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <img src="/images/betti-logo.png" alt="" style={{ height: '20px', width: '20px', objectFit: 'contain' }}/>
-          <span style={{ fontSize: '10px', color: C.muted }}>Betti Central™ · Institutional Intelligence Console · v4.1.2</span>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <img src="/images/betti-logo.png" alt="" style={{ height: '20px', width: '20px', objectFit: 'contain' }}/>
+            <span style={{ fontSize: '10px', color: C.muted }}>Betti Central™ · ILIP™ Portfolio Intelligence Console · v4.1.2</span>
+          </div>
+          <span style={{ fontSize: '10px', color: C.dim }}>Confidential · President West Class</span>
         </div>
-        <span style={{ fontSize: '10px', color: C.dim }}>Confidential · President West Class</span>
+        <div style={{ fontSize: '9px', color: '#6b90b0', letterSpacing: '0.04em' }}>
+          Property of Providence Wave Group™ – Confidential
+        </div>
       </div>
       {showModal && <BlockedModal onClose={() => setShowModal(false)} />}
     </div>

@@ -1382,8 +1382,8 @@ export default function EICDashboard() {
       {/* ════════════════ FOOTER ════════════════ */}
       <footer style={{
         background:PNL2, borderTop:`1px solid ${BDR}`,
-        padding:'7px 20px', display:'flex', alignItems:'center', justifyContent:'space-between',
-        fontSize:'10px', flexShrink:0,
+        padding:'6px 20px', display:'grid', gridTemplateColumns:'1fr auto 1fr',
+        alignItems:'center', fontSize:'10px', flexShrink:0, gap:'8px',
       }}>
         <div style={{ display:'flex', alignItems:'center', gap:'6px', color:MUT }}>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={GRN} strokeWidth="2">
@@ -1391,8 +1391,13 @@ export default function EICDashboard() {
           </svg>
           Privacy First &nbsp;•&nbsp; No Cameras &nbsp;•&nbsp; Local Intelligence
         </div>
-        <span style={{ color:MUT }}>Betti Environmental Intelligence Infrastructure™</span>
-        <div style={{ display:'flex', alignItems:'center', gap:'5px', color:RED }}>
+        <div style={{ textAlign:'center', lineHeight:1.6 }}>
+          <div style={{ color:MUT }}>Betti Environmental Intelligence Infrastructure™</div>
+          <div style={{ fontSize:'9px', color:'#94a3b8', letterSpacing:'0.04em' }}>
+            Property of Providence Wave Group™ – Confidential
+          </div>
+        </div>
+        <div style={{ display:'flex', alignItems:'center', gap:'5px', color:RED, justifyContent:'flex-end' }}>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={RED} strokeWidth="2">
             <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
           </svg>
