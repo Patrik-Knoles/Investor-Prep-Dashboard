@@ -590,8 +590,7 @@ export default function InstitutionalDashboard() {
         display: 'flex',
         alignItems: 'stretch',
         flexShrink: 0,
-        height: isMobile ? '48px' : '50px',
-        overflow: 'hidden',
+        height: isMobile ? '72px' : '100px',
       }}>
 
         {/* ── Betti Logo ── */}
@@ -601,17 +600,10 @@ export default function InstitutionalDashboard() {
           borderRight: `1px solid ${C.border}`,
           flexShrink: 0,
         }}>
-          <img src="/images/betti-logo.png" alt="Betti"
-            style={{ width: '28px', height: '28px', objectFit: 'contain', display: 'block' }}/>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: '0px', lineHeight: 1 }}>
-              <span style={{ fontSize: '15px', fontWeight: 900, color: '#ffffff' }}>Betti</span>
-              <span style={{ fontSize: '15px', fontWeight: 400, color: '#ffffff' }}>&nbsp;Central</span>
-              <span style={{ fontSize: '9px', color: C.muted, alignSelf: 'flex-start', marginTop: '3px' }}>™</span>
-            </div>
-            <div style={{ fontSize: '10px', color: C.muted, letterSpacing: '0.06em', whiteSpace: 'nowrap', marginTop: '4px' }}>
-              ILIP™ Portfolio Intelligence Console
-            </div>
+          <img src="/images/betti-logo-black.png" alt="Betti"
+            style={{ width: '88px', height: '88px', objectFit: 'contain', display: 'block' }}/>
+          <div style={{ fontSize: '10px', color: C.muted, letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
+            ILIP™ Portfolio Intelligence Console
           </div>
         </div>
 
@@ -1590,8 +1582,8 @@ export default function InstitutionalDashboard() {
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <img src="/images/betti-logo.png" alt="" style={{ height: '20px', width: '20px', objectFit: 'contain' }}/>
-            <span style={{ fontSize: '10px', color: C.muted }}>Betti Central™ · ILIP™ Portfolio Intelligence Console · v4.1.2</span>
+            <img src="/images/betti-logo-black.png" alt="" style={{ height: '88px', width: '88px', objectFit: 'contain' }}/>
+            <span style={{ fontSize: '10px', color: C.muted }}>ILIP™ Portfolio Intelligence Console · v4.1.2</span>
           </div>
           <span style={{ fontSize: '10px', color: C.dim }}>Confidential · President West Class</span>
         </div>

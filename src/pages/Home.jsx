@@ -168,20 +168,15 @@ export default function Home() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? '10px' : '14px' }}>
           <img
-            src="/images/betti-logo.png"
+            src="/images/betti-logo-black.png"
             alt="Betti"
-            style={{ height: isMobile ? '32px' : '42px', width: isMobile ? '32px' : '42px', objectFit: 'contain' }}
+            style={{ height: isMobile ? '64px' : '88px', width: isMobile ? '64px' : '88px', objectFit: 'contain' }}
           />
-          <div>
-            <div style={{ fontWeight: 700, fontSize: isMobile ? '15px' : '17px', color: '#fff', letterSpacing: '0.02em' }}>
-              Betti<sup style={{ fontSize: '9px', color: '#7090b0' }}>TM</sup>
+          {!isMobile && (
+            <div style={{ fontSize: '11px', color: '#4a6fa5', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+              Intelligence Platform
             </div>
-            {!isMobile && (
-              <div style={{ fontSize: '11px', color: '#4a6fa5', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                Intelligence Platform
-              </div>
-            )}
-          </div>
+          )}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -304,7 +299,7 @@ export default function Home() {
           width: '100%',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <img src="/images/betti-logo.png" alt="Betti" style={{ height: '26px', width: '26px', objectFit: 'contain' }} />
+            <img src="/images/betti-logo-black.png" alt="Betti" style={{ height: '88px', width: '88px', objectFit: 'contain' }} />
             <span style={{ fontSize: isMobile ? '11px' : '12px', color: '#4a6fa5' }}>
               © 2026 Betti Environmental Intelligence Infrastructure™. All rights reserved.
             </span>

@@ -208,16 +208,13 @@ export default function PortfolioDashboard() {
       <aside
         onMouseEnter={() => { if (collapseTimer.current) clearTimeout(collapseTimer.current) }}
         onMouseLeave={() => { collapseTimer.current = setTimeout(() => setCollapsed(true), 1000) }}
-        style={{width:isMobile?0:collapsed?'54px':'190px',flexShrink:0,background:C.sidebar,display:isMobile?'none':'flex',flexDirection:'column',overflow:'hidden',transition:'width 0.25s ease'}}>
+        style={{width:isMobile?0:collapsed?'100px':'210px',flexShrink:0,background:C.sidebar,display:isMobile?'none':'flex',flexDirection:'column',overflow:'hidden',transition:'width 0.25s ease'}}>
 
         {/* Logo */}
         <div style={{padding:'12px 10px',borderBottom:'1px solid rgba(255,255,255,0.07)',display:'flex',alignItems:'center',justifyContent:collapsed?'center':'flex-start',gap:'9px'}}>
-          <img src="/images/betti-logo.png" alt="" style={{width:'32px',height:'32px',objectFit:'contain',flexShrink:0}}/>
+          <img src="/images/betti-logo-black.png" alt="" style={{width:'88px',height:'88px',objectFit:'contain',flexShrink:0}}/>
           {!collapsed && (
-            <div>
-              <div style={{fontSize:'13px',fontWeight:800,color:'#fff'}}>Betti™</div>
-              <div style={{fontSize:'7px',color:'#475569',letterSpacing:'0.08em',textTransform:'uppercase'}}>Portfolio Intelligence</div>
-            </div>
+            <div style={{fontSize:'7px',color:'#475569',letterSpacing:'0.08em',textTransform:'uppercase'}}>Portfolio Intelligence</div>
           )}
         </div>
 
@@ -772,11 +769,8 @@ export default function PortfolioDashboard() {
               <div style={{fontSize:'9px',color:'rgba(255,255,255,0.45)',marginTop:'2px'}}>Version 1.0 &nbsp;•&nbsp; March 2026</div>
             </div>
             <div style={{display:'flex',alignItems:'center',gap:'7px',flexShrink:0}}>
-              <img src="/images/betti-logo.png" alt="" style={{width:'30px',height:'30px',objectFit:'contain'}}/>
-              <div>
-                <div style={{fontSize:'13px',fontWeight:800,color:'#ffffff',letterSpacing:'0.01em',lineHeight:1}}>Betti™</div>
-                <div style={{fontSize:'7px',color:'rgba(255,255,255,0.5)',letterSpacing:'0.12em',textTransform:'uppercase',marginTop:'1px'}}>Home Intelligence</div>
-              </div>
+              <img src="/images/betti-logo-black.png" alt="" style={{width:'88px',height:'88px',objectFit:'contain'}}/>
+              <div style={{fontSize:'7px',color:'rgba(255,255,255,0.5)',letterSpacing:'0.12em',textTransform:'uppercase'}}>Home Intelligence</div>
             </div>
           </div>
           </div>{/* end inner row */}

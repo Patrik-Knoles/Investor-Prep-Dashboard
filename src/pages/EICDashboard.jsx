@@ -439,7 +439,7 @@ export default function EICDashboard() {
       }}>
 
         {/* ── Row 1: Logo + Alert (Stats also here on xl) ── */}
-        <div style={{ display: 'flex', alignItems: 'stretch', height: `${hs(84)}px` }}>
+        <div style={{ display: 'flex', alignItems: 'stretch', height: `${hs(100)}px` }}>
 
           {/* Betti Logo */}
           <div style={{
@@ -450,8 +450,8 @@ export default function EICDashboard() {
             flexShrink: 0,
           }}>
             <div style={{ position: 'relative', flexShrink: 0 }}>
-              <img src="/images/betti-logo.png" alt="Betti"
-                style={{ width: `${hs(52)}px`, height: `${hs(52)}px`, objectFit: 'contain', display: 'block' }}/>
+              <img src="/images/betti-logo-black.png" alt="Betti"
+                style={{ width: `${hs(88)}px`, height: `${hs(88)}px`, objectFit: 'contain', display: 'block' }}/>
               <div style={{
                 position: 'absolute', bottom: 1, right: 1,
                 width: `${hs(9)}px`, height: `${hs(9)}px`, borderRadius: '50%',
@@ -460,12 +460,8 @@ export default function EICDashboard() {
               }}/>
             </div>
             <div>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '1px', lineHeight: 1 }}>
-                <span style={{ fontSize: `${hs(22)}px`, fontWeight: 900, color: '#ffffff', letterSpacing: '-0.01em' }}>Betti</span>
-                <span style={{ fontSize: `${hs(9)}px`, color: MUT, alignSelf: 'flex-start', marginTop: `${hs(4)}px` }}>™</span>
-              </div>
-              <div style={{ fontSize: `${hs(15)}px`, fontWeight: 800, color: '#e05535', letterSpacing: '0.06em', lineHeight: 1, marginTop: `${hs(1)}px` }}>EIC</div>
-              {bp === 'xl' && <div style={{ fontSize: '9px', color: MUT, marginTop: '3px', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Emergency Intelligence Console</div>}
+              <div style={{ fontSize: `${hs(17)}px`, fontWeight: 800, color: '#e05535', letterSpacing: '0.06em', lineHeight: 1 }}>EIC</div>
+              {bp === 'xl' && <div style={{ fontSize: `${hs(13)}px`, color: MUT, marginTop: '3px', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Emergency Intelligence Console</div>}
             </div>
           </div>
 
